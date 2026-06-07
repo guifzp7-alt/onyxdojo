@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso criado</title>
+</head>
+<body style="margin:0; padding:0; background:#071018; font-family:Arial, Helvetica, sans-serif; color:#ecf6ff;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#071018; padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px; background:#0d1823; border:1px solid #1e3446; border-radius:12px; overflow:hidden;">
+          <tr>
+            <td style="padding:28px 28px 18px; background:linear-gradient(135deg,#10283a,#0d1823);">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="width:56px;">
+                    <div style="width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,#25c7ee,#14517c); color:#ffffff; font-weight:800; line-height:48px; text-align:center;">
+                      OD
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:12px; color:#31d5ff; font-weight:800; text-transform:uppercase; letter-spacing:.4px;">
+                      {{team_name}}
+                    </div>
+                    <div style="font-size:24px; line-height:1.2; font-weight:800; color:#ffffff;">
+                      Seu acesso foi criado
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 16px; font-size:17px; line-height:1.55; color:#d9e8f7;">
+                Olá, <strong style="color:#ffffff;">{{student_name}}</strong>.
+              </p>
+
+              <p style="margin:0 0 22px; font-size:15px; line-height:1.6; color:#b8c9db;">
+                {{master_name}} criou seu acesso para a equipe <strong style="color:#ffffff;">{{team_name}}</strong>.
+                Use os dados abaixo para entrar no painel e acompanhar sua turma, presença, avisos e evolução.
+              </p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#091520; border:1px solid #1e3446; border-radius:10px; margin:0 0 24px;">
+                <tr>
+                  <td style="padding:18px 18px 10px;">
+                    <div style="font-size:12px; color:#31d5ff; font-weight:800; text-transform:uppercase;">
+                      Dados de acesso
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 18px 18px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="padding:10px 0; color:#98aabc; font-size:14px;">Email</td>
+                        <td align="right" style="padding:10px 0; color:#ffffff; font-size:14px; font-weight:700;">
+                          {{student_email}}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:10px 0; color:#98aabc; font-size:14px; border-top:1px solid #1e3446;">Senha inicial</td>
+                        <td align="right" style="padding:10px 0; color:#ffffff; font-size:14px; font-weight:700; border-top:1px solid #1e3446;">
+                          {{student_password}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
+                <tr>
+                  <td>
+                    <a href="{{login_url}}" style="display:inline-block; background:linear-gradient(135deg,#25c7ee,#14517c); color:#ffffff; text-decoration:none; padding:14px 22px; border-radius:8px; font-size:15px; font-weight:800;">
+                      Acessar painel
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0; font-size:13px; line-height:1.55; color:#98aabc;">
+                Por segurança, recomendamos trocar a senha depois do primeiro acesso.
+                Se você não reconhece esse convite, ignore esta mensagem.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:18px 28px; border-top:1px solid #1e3446; background:#091520;">
+              <p style="margin:0; font-size:12px; color:#7890a6; line-height:1.5;">
+                Mensagem automática enviada por {{team_name}}.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

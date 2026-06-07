@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONYX DOJO</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="authView" class="auth-view">
+      <div class="auth-panel">
+        <div class="brand-lockup">
+          <div class="brand-mark">OD</div>
+          <div>
+            <p class="eyebrow">Equipe oficial</p>
+            <h1>ONYX DOJO</h1>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-card">
+          <div class="form-heading">
+            <h2>Acesse o dojô</h2>
+            <p>Entre para acompanhar turmas, presença, avisos e evolução dos alunos.</p>
+          </div>
+
+          <label for="email">Email ou código</label>
+          <input id="email" name="email" type="text" autocomplete="username" placeholder="email@dominio.com ou 000000001-1" required>
+
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+
+          <button class="primary-button" type="submit">
+            <span>Entrar</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p id="authMessage" class="feedback" role="status"></p>
+        </form>
+      </div>
+
+      <aside class="auth-visual" aria-label="Resumo do projeto">
+        <div class="visual-content">
+          <span class="pill">Jiu-jitsu • Turmas • Presença • Graduação</span>
+          <h2>Controle completo da ONYX DOJO em um só painel.</h2>
+          <p>Alunos, acessos, chamada, evolução e avisos organizados para o dia a dia da equipe.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="appView" class="dashboard-view hidden">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark small">OD</div>
+          <div>
+            <strong id="sidebarBrandName">ONYX DOJO</strong>
+            <span id="roleLabel">Carregando</span>
+          </div>
+        </div>
+
+        <nav id="mainNav" class="main-nav" aria-label="Menu principal"></nav>
+
+        <div class="sidebar-footer">
+          <label class="compact-field" for="themeAccent">Tema</label>
+          <input id="themeAccent" type="range" min="190" max="225" value="208">
+          <button id="logoutBtn" class="ghost-button" type="button">Sair</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <button id="menuBtn" class="icon-button" type="button" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p id="welcomeText" class="eyebrow">Bem-vindo</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="user-chip">
+            <span id="userInitial">U</span>
+            <small id="userEmail">usuario@email.com</small>
+          </div>
+        </header>
+
+        <div id="toast" class="toast hidden" role="status"></div>
+
+        <section id="blockedTeamView" class="profile-card hidden">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Acesso indisponível</p>
+              <h2>Equipe não encontrada</h2>
+            </div>
+          </div>
+          <p class="student-meta">Esta equipe foi removida ou desativada na plataforma. Entre em contato com o responsável pelo sistema.</p>
+          <button id="blockedLogoutBtn" class="primary-button compact" type="button">Voltar ao login</button>
+        </section>
+
+        <section id="adminPanel" class="panel-space hidden">
+          <div id="adminDashboard" class="view-section"></div>
+
+          <div id="studentsView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Administração</p>
+                <h2>Alunos</h2>
+              </div>
+              <div class="student-header-actions">
+                <button id="bulkStudentsBtn" class="ghost-button compact" type="button">Criar em massa</button>
+                <button id="newStudentBtn" class="primary-button compact" type="button">Novo aluno</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <input id="studentSearch" type="search" placeholder="Buscar aluno, modalidade ou faixa">
+              <select id="statusFilter">
+                <option value="">Todos os status</option>
+                <option value="ativo">Ativos</option>
+                <option value="inativo">Inativos</option>
+                <option value="pausado">Pausados</option>
+              </select>
+            </div>
+
+            <div id="studentsList" class="cards-grid"></div>
+          </div>
+
+          <div id="attendanceView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Controle</p>
+                <h2>Presenças</h2>
+              </div>
+              <button id="saveAttendanceBtn" class="primary-button compact" type="button">Salvar chamada</button>
+            </div>
+            <div class="attendance-board">
+              <div class="calendar-card">
+                <div class="calendar-head">
+                  <button id="prevMonthBtn" class="ghost-button" type="button">‹</button>
+                  <strong id="calendarMonthLabel">Mês</strong>
+                  <button id="nextMonthBtn" class="ghost-button" type="button">›</button>
+                </div>
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>Dom</span>
+                  <span>Seg</span>
+                  <span>Ter</span>
+                  <span>Qua</span>
+                  <span>Qui</span>
+                  <span>Sex</span>
+                  <span>Sáb</span>
+                </div>
+                <div id="attendanceCalendar" class="calendar-grid"></div>
+                <div class="calendar-actions">
+                  <button id="todayAttendanceBtn" class="ghost-button" type="button">Hoje</button>
+                  <label for="attendanceDateInput">Data selecionada
+                    <input id="attendanceDateInput" type="date">
+                  </label>
+                </div>
+              </div>
+              <div class="attendance-panel">
+                <div class="attendance-summary">
+                  <div>
+                    <p class="eyebrow">Chamada do dia</p>
+                    <h3 id="attendanceDateLabel">Hoje</h3>
+                  </div>
+                  <span id="attendanceCount" class="status-badge ativo">0 presentes</span>
+                </div>
+                <div id="attendanceList" class="attendance-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="noticesView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Comunicação</p>
+                <h2>Avisos</h2>
+              </div>
+            </div>
+            <form id="noticeForm" class="form-grid notice-form">
+              <input id="noticeTitle" type="text" placeholder="Título do aviso" required>
+              <textarea id="noticeBody" placeholder="Mensagem para os alunos" rows="3" required></textarea>
+              <button class="primary-button compact" type="submit">Publicar</button>
+            </form>
+            <div id="adminNoticesList" class="timeline"></div>
+          </div>
+
+          <div id="evolutionView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Graduação</p>
+                <h2>Evolução dos alunos</h2>
+              </div>
+            </div>
+            <div id="evolutionList" class="timeline"></div>
+          </div>
+
+          <div id="classesView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Organização</p>
+                <h2>Turmas</h2>
+              </div>
+            </div>
+            <div id="classesList" class="cards-grid"></div>
+          </div>
+
+          <div id="teamsView" class="view-section hidden">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Acesso superior</p>
+                <h2>Equipes</h2>
+              </div>
+            </div>
+            <form id="teamForm" class="form-grid notice-form">
+              <label>Nome da equipe
+                <input id="teamName" type="text" placeholder="Ex: Equipe Centro" required>
+              </label>
+              <label>Identificador
+                <input id="teamSlug" type="text" placeholder="equipe-centro" required>
+              </label>
+              <label>Tipo da equipe
+                <select id="teamType" required>
+                  <option value="social">Projeto social</option>
+                  <option value="paga">Equipe paga</option>
+                </select>
+              </label>
+              <label>Mensalidade da equipe
+                <select id="teamPaymentStatus" required>
+                  <option value="ativa">Ativa</option>
+                  <option value="atrasada">Atrasada</option>
+                  <option value="isento">Isenta</option>
+                </select>
+              </label>
+              <label>Equipe pagou em
+                <input id="teamPaymentPaidAt" type="date">
+              </label>
+              <label>Equipe vence em
+                <input id="teamPaymentDueAt" type="date">
+              </label>
+              <label>Nome do mestre/admin
+                <input id="teamAdminName" type="text" placeholder="Nome do responsável" required>
+              </label>
+              <label>Email do mestre/admin
+                <input id="teamAdminEmail" type="email" placeholder="admin@equipe.com" required>
+              </label>
+              <label>Senha inicial
+                <input id="teamAdminPassword" type="password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+              </label>
+              <button id="createTeamBtn" class="primary-button compact" type="submit">Criar equipe</button>
+            </form>
+            <div id="teamsList" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <section id="studentPanel" class="panel-space hidden">
+          <div id="studentOverview" class="view-section"></div>
+          <div id="studentClassmates" class="view-section hidden"></div>
+          <div id="studentAttendance" class="view-section hidden"></div>
+          <div id="studentEvolution" class="view-section hidden"></div>
+          <div id="studentNotices" class="view-section hidden"></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="studentDialog" class="modal">
+    <form id="studentForm" method="dialog">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Cadastro</p>
+          <h2 id="studentDialogTitle">Novo aluno</h2>
+        </div>
+        <button id="closeStudentDialogBtn" class="icon-close" type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="form-grid">
+        <label>Nome completo
+          <input id="studentName" name="nome" type="text" required>
+        </label>
+        <label>Email ou código de acesso
+          <input id="studentEmail" name="email" type="text" placeholder="Deixe vazio para gerar código">
+        </label>
+        <label id="studentPasswordField">Senha de acesso
+          <input id="studentPassword" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+          <small>Usada para criar o acesso inicial do aluno.</small>
+        </label>
+        <label>Data de nascimento
+          <input id="studentBirthDate" name="data_nascimento" type="date">
+        </label>
+        <label>Contato do aluno
+          <input id="studentPhone" name="contato_aluno" type="tel" placeholder="Caso seja maior de idade">
+        </label>
+        <label>Nome do responsável
+          <input id="guardianName" name="responsavel_nome" type="text" placeholder="Para menores de idade">
+        </label>
+        <label>Contato do responsável
+          <input id="guardianPhone" name="responsavel_contato" type="tel" placeholder="Telefone/WhatsApp">
+        </label>
+        <label>CPF
+          <input id="studentCpf" name="cpf" type="text" placeholder="Opcional">
+        </label>
+        <label>RG
+          <input id="studentRg" name="rg" type="text" placeholder="Opcional">
+        </label>
+        <label>Modalidade
+          <select id="studentModality" name="modalidade">
+            <option>Jiu-jitsu</option>
+            <option>Ju-Jitsu</option>
+            <option>Muay Thai</option>
+            <option>Boxe</option>
+            <option>Judô</option>
+            <option>MMA</option>
+            <option>Funcional</option>
+          </select>
+        </label>
+        <label>Turma
+          <select id="studentClass" name="turma">
+            <option value="primeira">Primeira turma</option>
+            <option value="segunda">Segunda turma</option>
+          </select>
+        </label>
+        <label>Faixa
+          <input id="studentBelt" name="faixa" type="text" placeholder="Branca">
+        </label>
+        <label>Graus
+          <input id="studentDegrees" name="graus" type="number" min="0" max="10" value="0">
+        </label>
+        <label>Status
+          <select id="studentStatus" name="status">
+            <option value="ativo">Ativo</option>
+            <option value="pausado">Pausado</option>
+            <option value="inativo">Inativo</option>
+          </select>
+        </label>
+        <label id="studentPaymentField">Mensalidade
+          <select id="studentPaymentStatus" name="mensalidade_status">
+            <option value="ativa">Ativa</option>
+            <option value="atrasada">Atrasada</option>
+            <option value="isento">Isento</option>
+          </select>
+        </label>
+        <label id="studentPaymentPaidField">Pago em
+          <input id="studentPaymentPaidAt" name="mensalidade_paga_em" type="date">
+        </label>
+        <label id="studentPaymentDueField">Vence em
+          <input id="studentPaymentDueAt" name="mensalidade_vencimento" type="date">
+        </label>
+        <label>Rua
+          <input id="studentStreet" name="rua" type="text">
+        </label>
+        <label>Número
+          <input id="studentNumber" name="numero" type="text">
+        </label>
+        <label>Bairro
+          <input id="studentDistrict" name="bairro" type="text">
+        </label>
+        <label>Cidade
+          <input id="studentCity" name="cidade" type="text">
+        </label>
+        <label>CEP
+          <input id="studentZip" name="cep" type="text">
+        </label>
+        <label>Ficha de inscrição
+          <input id="studentRegistrationFile" name="ficha_inscricao" type="file" accept="application/pdf,image/png">
+          <small id="studentRegistrationCurrent">PDF ou PNG.</small>
+        </label>
+        <label class="wide">Saúde
+          <textarea id="studentHealth" name="saude_observacoes" rows="3" placeholder="Informe alergias, restrições, medicamentos, lesões ou outros cuidados."></textarea>
+        </label>
+        <label class="wide">Histórico de evolução
+          <textarea id="studentHistory" name="historico_evolucao" rows="4" placeholder="Ex: 08/05/2026 - recebeu 1 grau"></textarea>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelStudentBtn" class="ghost-button" type="button">Cancelar</button>
+        <button id="saveStudentBtn" class="primary-button compact" value="default" type="button">Salvar aluno</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bulkStudentsDialog" class="modal">
+    <form id="bulkStudentsForm" method="dialog">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Acessos</p>
+          <h2>Criar alunos em massa</h2>
+        </div>
+        <button id="closeBulkStudentsDialogBtn" class="icon-close" type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <label class="wide">Lista de alunos
+        <textarea id="bulkStudentsInput" rows="10" placeholder="Um por linha: Nome; email ou código; senha; turma; modalidade; faixa"></textarea>
+        <small>Campos obrigatórios: nome e senha. Se email/código ficar vazio, o sistema gera o código. Exemplo: Maria Silva; ; 123456; primeira; Jiu-jitsu; Branca</small>
+      </label>
+
+      <div class="bulk-file-tools">
+        <button id="downloadStudentsTemplateBtn" class="ghost-button compact" type="button">Baixar modelo</button>
+        <label>Importar planilha
+          <input id="bulkStudentsFile" type="file" accept=".csv,.tsv,.xlsx,.xls">
+        </label>
+      </div>
+
+      <div class="bulk-defaults">
+        <label>Turma padrão
+          <select id="bulkStudentClass">
+            <option value="primeira">Primeira turma</option>
+            <option value="segunda">Segunda turma</option>
+          </select>
+        </label>
+        <label>Modalidade padrão
+          <select id="bulkStudentModality">
+            <option>Jiu-jitsu</option>
+            <option>Ju-Jitsu</option>
+            <option>Muay Thai</option>
+            <option>Boxe</option>
+            <option>Judô</option>
+            <option>MMA</option>
+            <option>Funcional</option>
+          </select>
+        </label>
+        <label>Faixa padrão
+          <input id="bulkStudentBelt" type="text" value="Branca">
+        </label>
+      </div>
+
+      <div id="bulkStudentsResult" class="bulk-result hidden"></div>
+
+      <div class="modal-actions">
+        <button id="cancelBulkStudentsBtn" class="ghost-button" type="button">Cancelar</button>
+        <button id="createBulkStudentsBtn" class="primary-button compact" type="button">Criar acessos</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
